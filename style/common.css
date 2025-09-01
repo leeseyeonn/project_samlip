@@ -1,0 +1,192 @@
+/* css 변수 */
+:root {
+    /* --대상-용도:반복속성값; */
+    /* 글자크기 */
+    --text-title70:4.375rem;
+    --text-title40:2.5rem;
+    --text-contents21:1.313rem;
+    --text-28:1.75rem;
+    --text-25:1.563rem;
+    --text-menu18:1.125rem;
+    --text-16:1rem;
+    --text-14:0.875rem;
+    --text-sub12:0.75rem;
+    --text-sub10:0.625rem;
+    /* 행간 */
+    --line-title90:90%;
+    --line-contents150:150%;
+    --line-contents160:160%;
+    --line-menu100:100%;
+    --line-sub100:100%;
+    /* 자간 */
+    --letter-title2:-0.02rem;
+    --letter-contents2:-0.02rem;
+    --letter-menu0:0%;
+    --letter-sub0:0%;
+    /* 굵기 */
+    --weight-title:700;
+    --weight-bold:700;
+    --weight-semibold:600;
+    --weight-mediun:500;
+    --weight-contents:400;
+    --weight-menu:400;
+    --weight-sub:400;
+    /* 색상 */
+    --color-white:#fff;
+    --color-gray4:#444;
+    --color-grayf1:#f1f1f1;
+    --color-graya:#aaa;
+    --color-grayd:#ddd;
+    --color-gray7:#777;
+    --color-title_brown:#642c10;
+    --color-title_indigo:#1d356d;
+    --color-title_coral:#d43936;
+    --color-title_coral_2:#da2128;
+    --color-point:#36B4E5;
+    --color-point-yellow:#f3c300;
+    /* 레이아웃 정보 */
+    --width-desktop:1440px;
+    --margin-desktop_l_r_80:80px;
+}
+body,html {scroll-behavior: smooth;}
+/* header 포함 공통 */
+#wrap {
+    /* header때문에 전체를 내려줘야함 */
+    padding-top: 92px;
+}
+#wrap  header {
+    /* background-color: skyblue; */ /* width: 100%; 기본값 */ padding: 0 80px;
+    height: 92px;
+    /* 메인축 수평, 줄바꿈 안 함 */
+    display: flex; flex-flow: row nowrap;
+    /* 메인축 정렬 (양쪽 끝) */
+    justify-content: space-between; 
+    /* 교차축(수직) 가운데  */
+    align-items: center;
+    position: fixed; /* lnb 크기+위치 부모 기준 relative 썼는데 어차피 포지션 썻으니까 부모 역할 ㄱㄴ 맘놓고 픽스 쓰자*/
+    z-index: 900; 
+    width: 100%;
+    top: 0; left: 0; /* 픽스 썼으면 좌표값 설정해야함 */
+    background-color: var(--color-white);
+    /* 픽스나 앱솔루트 쓰면 넓이값을 재설정 해줘야됨 */
+}
+
+#wrap  header h1 {}
+#wrap  header h1 a {font-size:var(--text-menu18)}
+#wrap  header h1 a .img {}
+#wrap  header nav {/* background-color: lime;  */}
+#wrap  header nav .gnb {
+    display: flex; /* 자식 li 정렬 위한 값 */ flex-flow:row nowrap; gap:70px;
+}
+#wrap  header nav .gnb > li > a {font-size:var(--text-menu18);
+    /* background-color:salmon; */ 
+    display: block; line-height: 92px;/* 행간을 주는 것 */ }
+/* 메인메뉴에 마우스 올렸을 떄 서브메뉴 보이기(공용) */
+#wrap  header nav .gnb > li:hover .lnb {display: flex;} /* 어차피 nav 메뉴 누르면 팝업 처럼 나오는 건 다 똑같으니까 (지금은 한개지만) */
+/* 서브메뉴 시작 */
+#wrap  header nav .gnb > li .lnb {
+    background-color: rgba(255, 255, 255,0.7);
+    /* 교차시키기(absolute) + 중첩순서(z-index) */
+    position: absolute;
+    z-index: 90;
+    width:100%; /* absolute와 함께 w100%가 있으면 부모의 너비와 같다는 뜻 */
+    left:0; /* absolute +좌표가 있다면? 부모 (pst) 기준 좌표 설정 뜻 (부모를 헤더에 준거임) */
+    top:92px;
+    display: flex; flex-flow:row nowrap;
+    justify-content:center;
+    gap: 80px;
+    padding: 45px 0;
+    display: none;
+}
+/* #wrap  header nav .gnb > li:nth-child(5) .lnb {display:none;} */
+#wrap  header nav .gnb > li .lnb > li {
+    display: flex; flex-flow:column nowrap;
+    align-items: center; /* 자식에게만 적용 노 자손 (a랑 lnb_depth만) */
+    gap:20px;
+}
+#wrap  header nav .gnb > li .lnb > li > a {font-size: var(--text-menu18); font-weight:var(--weight-semibold);}
+#wrap  header nav .gnb > li .lnb > li .lnb_depth_2 {
+    /* background-color: rgb(255, 224, 255); */
+    font-size: var(--text-menu18);
+    display: flex; flex-flow: column nowrap;
+    align-items: center;
+    gap:15px;
+    }
+#wrap  header nav .gnb > li .lnb > li .lnb_depth_2 > li > a  {color:var(--color-graya);}
+#wrap  header .right_menu {/* background-color: yellow; */ display: flex; flex-flow:row nowrap; gap:40px;}
+#wrap  header .right_menu > li {}
+#wrap  header .right_menu > li:nth-child(1) {display: flex; flex-flow:row nowrap; align-self: center;}
+#wrap  header .right_menu > li:nth-child(1)::after {
+    content:''; display: block; width: 1px; height: 13px; 
+    background-color: var(--color-gray4); margin-left:40px;
+}
+#wrap  header .right_menu > li > a {font-size: var(--text-sub12);}
+#wrap  header .right_menu > li > a img {}
+/* 언어 선택시 활성화 디자인 */
+#wrap header .right_menu li:nth-child(2) {position: relative;} 
+/* 두번째 li에 올렸을 때 자식 언어선택 보이기 */
+#wrap header .right_menu li:nth-child(2):hover .lang_select {display: flex;} /* li에 마우스를 올렸을때 랭셀렉트가 플렉스화면이 보이게 다시 덮어씌우는거 */
+#wrap header .right_menu li:nth-child(2) .lang_select {
+    /* background-color: rgb(217, 176, 255); */
+    width: 40px; height: 140px;
+    /* 형제 또는 부모와 겹치는 디자인 요소는 ->absolute */
+    position:absolute; 
+    z-index: 100; /* 제트 인텍스란, 숫자 크기가 큰 순서대로 겹치는 부분이 위로 올라감. */
+    display: flex;
+    flex-flow:column nowrap;
+    justify-content:space-between;
+    gap: 10px;
+    /* 초기 숨기기 */
+    display:none;
+}
+#wrap header .right_menu li:nth-child(2) .lang_select a {
+    background-color: #fff;
+    width: 40px; line-height: 40px; /* height 자체를 라인헤이트로 줘서 가운데 오라고하자 행간이 위아래로 늘어나니까 */
+    border-radius: 50%; /* 40의 절반이니까 50퍼로하자 */ 
+    border: 1px solid #444;
+    gap:10px;
+    text-align: center; 
+    font-size: var(--text-sub12);
+}
+#wrap header .right_menu li:nth-child(2) .lang_select a.kr {}
+#wrap header .right_menu li:nth-child(2) .lang_select a.en {}
+#wrap header .right_menu li:nth-child(2) .lang_select a.cn {}
+/* 메인 */
+#wrap main {}
+/* footer */
+#wrap footer {padding:80px 0;}
+#wrap footer .ft_top {/* background-color: lightblue;  */padding:20px 80px; display: flex; flex-flow: row nowrap;
+    justify-content: space-between; align-items: center;}
+#wrap footer .ft_top .menu {display: flex; flex-flow: row nowrap;
+    justify-content: space-between; align-items: center; gap: 50px; }
+#wrap footer .ft_top .menu a {font-weight:var(--weight-mediun);}
+#wrap footer .ft_top .menu a:nth-child(1) {color:var(--color-point);}
+#wrap footer .ft_top .menu a:nth-child(2) {color:var(--color-title_coral_2);}
+#wrap footer .ft_top .menu a.img {width: 75px; height: 60px;}
+#wrap footer .ft_top .site_all {display: flex; flex-flow: row nowrap; gap: 50px;}
+#wrap footer .ft_top .site_all li {position: relative;}
+#wrap footer .ft_top .site_all li:nth-child(1):hover .family_list {display: block;} /* 마우스 올렸을때 반응 */
+#wrap footer .ft_top .site_all li p {font-size: var(--text-sub12); padding: 10px; border: 1px solid #ddd;}
+#wrap footer .ft_top .site_all li:nth-child(1) p {width: 130px; 
+    background-image: url(./images/arrow_down.png); background-repeat: no-repeat; background-position: 109px 10px;
+}
+#wrap footer .ft_top .site_all li:nth-child(2) p {width: 110px; background-image: url(./images/arrow_down.png);
+    background-repeat: no-repeat; background-position: 88px 10px; }
+
+#wrap footer .ft_top .site_all li .family_list {display: none;  /* 초기숨기기 */
+background-color: var(--color-white);
+width: 100%; /* 부모만큼 100퍼센트로 가라 */
+height:100px;
+position: absolute; bottom:33px; 
+overflow: auto;
+border: 1px solid #777;
+} 
+#wrap footer .ft_top .site_all li .family_list li {font-size: var(--text-sub12); margin-bottom: 5px; padding: 10px;}
+#wrap footer .ft_top .site_all li .family_list li a {}
+#wrap footer .ft_top .site_all .sitemap_wrap {display: none;} /* 초기 숨기기 */
+#wrap footer .ft_top .site_all .sitemap_wrap .sitemap_contents {}
+#wrap footer .ft_top .site_all .sitemap_wrap .sitemap_contents h2 {}
+#wrap footer .ft_top .site_all .sitemap_wrap .sitemap_contents .close {}
+#wrap footer .ft_btm {/* background-color: lightpink;  */padding: 20px 80px 80px 80px;}
+#wrap footer .ft_btm address {color:var(--color-gray4); font-size:var(--text-14); line-height:var(--line-contents160) ;}
+#wrap footer .ft_btm > p {color:var(--color-gray7); font-size:var(--text-sub12); margin-top: 26px;}

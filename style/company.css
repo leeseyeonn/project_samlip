@@ -1,0 +1,59 @@
+#wrap main {margin:0 auto;}
+#wrap main .path {font-size:var(--text-14); background-color: #fcfcfc; text-align: right; padding:12px 80px 12px 0;
+    flex-flow: row nowrap; justify-content:center; border-top:1px solid #ddd; border-bottom:1px solid #ddd; }
+#wrap main .path a {}
+#wrap main .path a img {margin-left:10px;}
+#wrap main .path .current {}
+#wrap main h1 {
+    font-size: var(--text-title70); font-weight: var(--weight-bold);
+    letter-spacing: var(--letter-title2); width: 100%; text-align: center; padding-top:50px; margin-bottom: 25px; }
+#wrap main h1+p {
+    font-size:var(--text-contents21); line-height: var(--line-contents150);
+    color:var(--color-gray7); letter-spacing: var(--letter-title2);
+    width: 100%; text-align: center; padding-bottom: 50px;}
+#wrap main .brand_identity {}
+#wrap main .brand_identity .intro {font-size:var(--text-contents21);
+    font-weight:var(--weight-mediun); letter-spacing:var(--letter-title2);
+    line-height:var(--line-contents150); width: 100%; text-align: center;
+    margin-bottom: 20px;}
+    #wrap main .brand_identity .intro:nth-child(1) {padding-bottom: 20px; width: 100%; text-align: center; padding-top: 80px; border-top:1px solid #ddd; width: 1140px; display: block; margin: 0 auto;}
+    #wrap main .brand_identity .intro:nth-child(3) {width: 100%; text-align: center; padding-bottom: 80px; border-bottom:1px solid #ddd; width: 1140px; display: block; margin: 0 auto;}
+#wrap main .brand_identity h3 {font-size:var(--text-28); padding-top: 80px;
+    font-weight:var(--weight-mediun); letter-spacing: var(--letter-title2); margin-bottom: 20px;
+    color: var(--color-point); width: 100%; text-align: center;}
+#wrap main .brand_identity h3+p {font-size: var(--text-title40); padding-bottom: 80px;
+    font-weight: var(--weight-mediun); line-height: var(--line-contents150);
+    width: 100%; text-align: center; border-bottom:1px solid #ddd; width: 1140px; display: block; margin: 0 auto; }
+#wrap main .brand_identity .goal_contents { padding-top: 20px; padding-bottom: 80px;
+    border-bottom:1px solid #ddd; width: 1140px; display: block; margin: 0 auto;
+    display: flex; flex-flow: row nowrap;  justify-content:center; }
+#wrap main .brand_identity .goal_contents .goal_list {box-shadow: 0 0 8px rgba(0, 0, 0, 0.3); margin-left: -20px;}
+#wrap main .brand_identity .goal_contents .goal_list:nth-child(1) {
+    width: 250px; height: 250px; border-radius: 125px; background-color:var(--color-point);
+    display: flex; flex-flow: column nowrap; justify-content: flex-start; align-items:center;
+    padding-top:63px;
+    }
+#wrap main .brand_identity .goal_contents .goal_list:nth-child(2) {
+    width: 250px; height: 250px; border-radius: 125px; background-color:var(--color-white);
+    display: flex; flex-flow: column nowrap; justify-content: flex-start; align-items:center;
+    padding-top:63px;}
+#wrap main .brand_identity .goal_contents .goal_list:nth-child(3) {
+    width: 250px; height: 250px; border-radius: 125px; background-color:var(--color-point-yellow);
+    display: flex; flex-flow: column nowrap; justify-content:flex-start; align-items:center; padding-top:63px;
+    padding-top:63px;}
+#wrap main .brand_identity .goal_contents img {width:50px; height: 50px;}
+#wrap main .brand_identity .goal_contents img {}
+#wrap main .brand_identity .goal_contents .goal_list span {font-size:var(--text-25); margin-top: 15.5px;
+    font-weight:var(--weight-mediun); letter-spacing:var(--letter-title2); }
+#wrap main .brand_identity .goal_contents .goal_list:nth-child(odd) img {filter: invert(1);}
+#wrap main .brand_identity .goal_contents .goal_list:nth-child(odd) span {color:var(--color-white);}
+#wrap main .brand_identity .stgy {display: flex; flex-flow: row nowrap; justify-content: center; padding-top: 20px; padding-bottom: 200px;}
+#wrap main .brand_identity .stgy li {box-shadow: 0 0 8px rgba(0, 0, 0, 0.25); margin-left: -10px; border: 1px solid #ddd;
+    width: 180px; height: 180px; border-radius: 90px; background-color:var(--color-grayf1); text-align: center;
+    display:flex; flex-flow: column nowrap; justify-content: flex-start; align-items: center; gap:15px; padding:50px 14px 0;}
+#wrap main .brand_identity .stgy li h4 {font-size: var(--text-menu18); font-weight:var(--weight-bold);
+    letter-spacing: var(--letter-title2);
+    padding: 5px; border-bottom: 2.5px solid #444;
+}
+#wrap main .brand_identity .stgy li p {font-weight: var(--weight-mediun); color:var(--color-gray7);
+    line-height: var(--line-contents150); letter-spacing: var(--letter-title2);}
